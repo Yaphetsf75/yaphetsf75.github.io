@@ -14,7 +14,7 @@
     <li class="hide-sm"><a href="#progress">Progress</a></li>
     <li class="hide-sm"><a href="#model">Model</a></li>
     <li><a href="#ground-truth">Ground truth</a></li>
-    <li><a href="https://github.com/Yaphetsf75/field-reports">Code</a></li>
+    <li><a href="#how">How it's built</a></li>
   </ul>
 </div></nav>
 
@@ -25,8 +25,8 @@
   <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>SQLite</li><li>Streamlit</li><li>pytest + CI</li></ul>
   <div class="banner"><span aria-hidden="true">🔒</span><span><b>Every number on this page is synthetic.</b> Real logs are personal, so the app ships with a simulator of one person improving over ten months. No real people, names or places.</span></div>
   <div class="btns">
-    <a class="btn primary" href="https://github.com/Yaphetsf75/field-reports">View the code</a>
-    <a class="btn" href="#ground-truth">Jump to the ground-truth test</a>
+    <a class="btn primary" href="#ground-truth">Jump to the ground-truth test</a>
+    <a class="btn" href="#how">How it's built</a>
   </div>
 </div></header>
 
@@ -160,7 +160,7 @@
         <li><b>Leakage is easy.</b> Conversation length predicts success mostly because good conversations last longer. It's excluded from the model.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card" id="how">
       <h3>How it's built</h3>
       <ul class="clean small">
         <li><b>Data model:</b> Python dataclasses with validation, stored in SQLite (sessions and conversations tables), JSON import/export, and an importer for the older browser version.</li>
@@ -169,6 +169,7 @@
         <li><b>App:</b> Streamlit dashboard and a CLI. 38 pytest tests, CI on Python 3.11 to 3.13.</li>
         <li><b>This page:</b> plain HTML and SVG. The numbers are exported by <code>scripts/export_web_demo.py</code> from the same code the app uses.</li>
       </ul>
+      <p class="small muted" style="margin:12px 0 0">The source code is private for now. Happy to walk through it.</p>
     </div>
   </div>
 </div></section>

@@ -6,13 +6,13 @@ Everything runs in the browser with plain HTML, CSS and SVG (no build step, no d
 
 | Project | What it shows |
 |---|---|
-| [Field Reports](projects/field-reports/) | pandas analytics with confidence intervals, a logistic regression with a what-if predictor, NMF topic modelling, and a ground-truth test against a simulator with planted effects. Code: [Yaphetsf75/field-reports](https://github.com/Yaphetsf75/field-reports) |
+| [Field Reports](projects/field-reports/) | pandas analytics with confidence intervals, a logistic regression with a what-if predictor, NMF topic modelling, and a ground-truth test against a simulator with planted effects. |
 | Vision Board | In progress |
 | Reel Studio | In progress |
 
 ## Updating the Field Reports data
 
-The demo numbers come from the Field Reports repo, using the same code as its dashboard:
+The demo numbers come from the (private) Field Reports code, using the same analysis as its dashboard:
 
 ```bash
 cd field-reports
