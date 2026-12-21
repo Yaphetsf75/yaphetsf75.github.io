@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Galaxy: a life vision board as a star map</title>
+<meta name="description" content="Interactive demo of Vision Galaxy: life areas as galaxies, goals and habits as stars that brighten with recent effort. Demo data is made up.">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .embed { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #05060d; box-shadow: var(--shadow); }
+  .embed iframe { display: block; width: 100%; height: min(78vh, 720px); min-height: 520px; border: 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 10px 0 14px; }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../../">Alireza</a>
+  <ul>
+    <li><a href="#try">Try it</a></li>
+    <li class="hide-sm"><a href="#scoring">How the light works</a></li>
+    <li><a href="#how">How it's built</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" style="padding-bottom:28px"><div class="wrap">
+  <div class="eyebrow">Project · Product + modelling</div>
+  <h1>Vision Galaxy</h1>
+  <p class="lede">A life vision board drawn as a star map. Each area of life is a galaxy, and goals, habits and wins are stars inside it. Stars get brighter as you make progress, and whole galaxies glow from recent effort, so you can see at a glance where your energy is actually going.</p>
+  <ul class="chips"><li>TypeScript</li><li>Canvas 2D</li><li>Vite</li><li>Vitest</li><li>CI</li></ul>
+  <div class="banner"><span aria-hidden="true">🔒</span><span><b>The board below is made-up demo data.</b> It's generated from a seed, and nothing you click here is saved.</span></div>
+</div></header>
+
+<section id="try" style="padding-top:8px"><div class="wrap">
+  <div class="embed"><iframe src="app/index.html?demo" title="Vision Galaxy demo" loading="lazy"></iframe></div>
+  <p class="small muted" style="margin-top:10px">Drag to pan, scroll or pinch to zoom. Tap a galaxy to fly in, tap a star to open it. The tabs at the top switch to Today, Wins and Stats.</p>
+</div></section>
+
+<section id="scoring"><div class="wrap">
+  <div class="section-head">
+    <h2>How the light is computed</h2>
+    <p class="muted">The interesting part is turning messy daily activity into a picture that feels fair. Each of these is a small modelling decision, and each one is unit tested.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Momentum with a half-life</h3>
+      <p class="small muted">Every action adds light that fades exponentially, so this week counts most but old effort still counts a little.</p>
+      <div class="formula">momentum = Σ weight · 0.5^(days ago / 10)</div>
+      <p class="small muted" style="margin:0">Wins weigh 3, finished steps 2, check-ins and gratitude 1. A galaxy's glow is <code>1 − e^(−momentum / 12)</code>, which saturates, so one busy area can't blind the whole map.</p>
+    </div>
+    <div class="card">
+      <h3>Consistency over streaks</h3>
+      <p class="small muted" style="margin:0">A habit is scored on how many of the last 10 days (or 4 weeks) were done. One missed day reads as 9 out of 10, not a streak reset to zero, which is closer to how progress actually works and less discouraging to look at.</p>
+    </div>
+    <div class="card">
+      <h3>Goals fill from their parts</h3>
+      <p class="small muted" style="margin:0">A goal with steps is done ÷ total. If habits are linked to it, a quarter of its score comes from their consistency. A vision glows from the goals that point at it.</p>
+    </div>
+    <div class="card">
+      <h3>A map that rearranges itself</h3>
+      <p class="small muted" style="margin:0">One core galaxy sits in the middle, the four areas with the most momentum form the inner ring and the rest go outside. On a phone held upright the rings stretch into tall ovals so names don't collide.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>How it's built</h3>
+      <ul class="clean small">
+        <li><b>No UI framework:</b> TypeScript and a hand-written Canvas 2D renderer with pan, zoom, pinch and fly-to animation.</li>
+        <li><b>Pure core:</b> types, dates, scoring, layout and storage are plain functions, kept apart from the UI.</li>
+        <li><b>Tested:</b> 33 Vitest unit tests for scoring, layout, storage and views, run in GitHub Actions.</li>
+        <li><b>Small:</b> about 40 KB of JavaScript, 14 KB gzipped. Data stays in the browser, with JSON export and import.</li>
+      </ul>
+      <p class="small muted" style="margin:12px 0 0">The source code is private for now. Happy to walk through it.</p>
+    </div>
+    <div class="card">
+      <h3>Why I built it</h3>
+      <p class="small muted" style="margin:0">My goals were spread across notes apps and to-do lists, and none of them showed what I actually cared about: where my effort is going lately, and whether it's compounding. So I drew my life as a star map. The design questions turned out to be modelling questions: how fast old effort should fade, how to score a habit so one bad day doesn't erase three good weeks, and how to lay out a map that doesn't jump around every day.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Vision Galaxy · made-up demo data</span>
+  <a href="../../">← All projects</a>
+</div></footer>
+</body>
+</html>
