@@ -7,7 +7,7 @@ Everything runs in the browser with plain HTML, CSS and SVG (no build step, no d
 | Project | What it shows |
 |---|---|
 | [Field Reports](projects/field-reports/) | pandas analytics with confidence intervals, a logistic regression with a what-if predictor, NMF topic modelling, and a ground-truth test against a simulator with planted effects. |
-| Vision Board | In progress |
+| [Vision Galaxy](projects/vision-board/) | A life vision board as a canvas star map: exponential-decay momentum, windowed habit consistency, self-arranging layout. The built app lives in `projects/vision-board/app/` and runs with `?demo` (made-up data, saves nothing). |
 | Reel Studio | In progress |
 
 ## Updating the Field Reports data
