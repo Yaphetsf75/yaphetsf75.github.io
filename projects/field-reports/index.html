@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Reports: social skills training, measured</title>
+<meta name="description" content="Interactive demo of Field Reports: a training log with pandas analytics, a logistic regression and topic modelling, tested against a simulator with planted effects. All data is synthetic.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../../">Alireza</a>
+  <ul>
+    <li class="hide-sm"><a href="#progress">Progress</a></li>
+    <li class="hide-sm"><a href="#model">Model</a></li>
+    <li><a href="#ground-truth">Ground truth</a></li>
+    <li><a href="https://github.com/Yaphetsf75/field-reports">Code</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Project · Data analysis + ML</div>
+  <h1>Field Reports</h1>
+  <p class="lede">I used to be extremely shy, so I trained social skills like any other skill: go out, try things, write a report after. This app turns those reports into data, and the data into answers: what's working, where I freeze, and whether my fears match reality.</p>
+  <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>SQLite</li><li>Streamlit</li><li>pytest + CI</li></ul>
+  <div class="banner"><span aria-hidden="true">🔒</span><span><b>Every number on this page is synthetic.</b> Real logs are personal, so the app ships with a simulator of one person improving over ten months. No real people, names or places.</span></div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/Yaphetsf75/field-reports">View the code</a>
+    <a class="btn" href="#ground-truth">Jump to the ground-truth test</a>
+  </div>
+</div></header>
+
+<section id="summary"><div class="wrap">
+  <div class="grid cols-4" id="stats"></div>
+</div></section>
+
+<section id="progress"><div class="wrap">
+  <div class="section-head">
+    <h2>Am I actually getting better?</h2>
+    <p class="muted">Each dot is one outing. The effort score only counts what's in your control (showing up, taking the chances you see, practising one skill, dropping crutches), so a bad night with full effort still scores well. Results are tracked separately, on purpose.</p>
+  </div>
+  <div class="card chart-card">
+    <div class="head">
+      <div><h3 id="trend-title">Effort score per outing</h3><p id="trend-sub"></p></div>
+      <div class="seg" role="group" aria-label="Metric" id="trend-seg">
+        <button aria-pressed="true" data-m="effort">Effort</button>
+        <button aria-pressed="false" data-m="ratio">Chances taken</button>
+        <button aria-pressed="false" data-m="anxiety_start">Anxiety before</button>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:var(--series-1);opacity:.45;border-radius:50%"></i>One outing</span><span><i class="line" style="background:var(--series-1)"></i>Rolling average (5)</span><span><i class="line" style="background:var(--text-muted)"></i>Linear trend</span></div>
+    <div class="chart" id="trend"></div>
+  </div>
+</div></section>
+
+<section id="conversations"><div class="wrap">
+  <div class="section-head">
+    <h2>Where do conversations go?</h2>
+    <p class="muted">Every interaction is logged with how far it got. Rates come with 95% Wilson intervals, because with a few hundred conversations "it feels like it works" and "it works" are very different claims.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="card chart-card">
+      <div class="head"><div><h3>How far conversations get</h3><p>Share of all conversations reaching each stage</p></div></div>
+      <div class="chart" id="funnel"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="head">
+        <div><h3>What works better?</h3><p>Share ending in swapped numbers</p></div>
+        <div class="seg" role="group" aria-label="Split by" id="conv-seg">
+          <button aria-pressed="true" data-c="opener">Opener</button>
+          <button aria-pressed="false" data-c="group">Group</button>
+          <button aria-pressed="false" data-c="type">Setting</button>
+        </div>
+      </div>
+      <div class="chart" id="conv"></div>
+      <p class="small muted" style="margin:6px 0 0">Dot is the rate, line is the 95% interval. Overlapping lines mean "not clear yet".</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="mindset"><div class="wrap">
+  <div class="section-head">
+    <h2>Fear vs reality</h2>
+    <p class="muted">Before each outing you write down your fear and how likely it feels. After, you mark whether it happened. That makes your gut a forecaster you can score.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <div class="grid cols-2" id="fear"></div>
+      <p class="small muted" style="margin:16px 0 0" id="fear-brier"></p>
+    </div>
+    <div class="card chart-card">
+      <div class="head"><div><h3>Pre-outing habits and starting state</h3><p>Gap in starting state (0–100) on nights with vs without, 90% bootstrap interval</p></div></div>
+      <div class="chart" id="prep"></div>
+      <p class="small muted" style="margin:6px 0 0" id="prep-note"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <div class="section-head">
+    <h2>What predicts a good conversation?</h2>
+    <p class="muted">A logistic regression on every conversation, predicting whether it ended in swapped numbers. Kept simple on purpose so every effect reads as an odds ratio. Set length is left out: good conversations last longer, so it would leak the answer.</p>
+  </div>
+  <div class="grid cols-2">
+    <div class="card chart-card">
+      <div class="head"><div><h3>Effects as odds ratios</h3><p id="model-sub"></p></div></div>
+      <div class="chart" id="forest"></div>
+      <p class="small muted" style="margin:6px 0 0">Right of the line helps, left hurts. 90% bootstrap intervals.</p>
+    </div>
+    <div class="card">
+      <h3>Try it: what-if predictor</h3>
+      <p class="small muted">Uses the fitted coefficients, right in your browser.</p>
+      <div class="whatif">
+        <div id="whatif-form"></div>
+        <div class="gauge">
+          <div class="p" id="wi-p">–</div>
+          <div class="cap">chance of swapping numbers</div>
+          <div class="bar" aria-hidden="true"><i id="wi-bar"></i><b id="wi-base"></b></div>
+          <div class="cap small" id="wi-base-cap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="themes"><div class="wrap">
+  <div class="section-head">
+    <h2>What do I keep learning?</h2>
+    <p class="muted">Every report ends with a one-line lesson. TF-IDF plus non-negative matrix factorisation (NMF) groups them into themes without any labels. The words below are what the model found, not names I picked.</p>
+  </div>
+  <div class="card chart-card">
+    <div class="head"><div><h3>Lesson themes by month</h3><p>Share of lessons, 3-month rolling. The shift from "just open" to "lead the plan" is the learning curve showing up in text.</p></div></div>
+    <div class="legend" id="themes-legend"></div>
+    <div class="chart" id="themes-chart"></div>
+  </div>
+</div></section>
+
+<section id="ground-truth"><div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">The interesting part</div>
+    <h2>Does the model find what's really there?</h2>
+    <p class="muted">With real logs you never know the true answer. So the simulator plants known effects (direct openers work better, groups are harder, later conversations in a night go better), and I check whether the analysis gets them back. Below: the model refit on 40 independent simulated people.</p>
+  </div>
+  <div class="card chart-card">
+    <div class="head">
+      <div><h3>Planted vs recovered effects (log-odds)</h3><p id="rec-sub"></p></div>
+      <button class="btn" id="rec-next" type="button">Simulate another person ↻</button>
+    </div>
+    <div class="legend"><span><i style="background:var(--series-1);opacity:.45;border-radius:50%"></i>Each of 40 people</span><span><i style="background:var(--series-2);border-radius:50%"></i>Selected person</span><span><i style="background:var(--planted);width:3px"></i>Planted truth</span></div>
+    <div class="chart" id="recovery"></div>
+    <details class="table"><summary>Show as a table</summary><div id="rec-table"></div></details>
+  </div>
+  <div class="grid cols-2" style="margin-top:18px">
+    <div class="card">
+      <h3>What this taught me</h3>
+      <ul class="clean small">
+        <li><b>Big effects come back reliably, small ones don't.</b> With ~300 conversations, one person's estimate of a small effect can point the wrong way. That's why every chart shows an interval, and "not clear yet" is a real answer.</li>
+        <li><b>Estimates get pulled toward zero</b> by regularisation and by fitting a yes/no outcome to a stage-by-stage process. Fine for ranking, worth knowing before quoting numbers.</li>
+        <li><b>Testing many things finds fake winners.</b> In this data, "cold shower" looks like it lowers your starting state. Nothing like that was planted.</li>
+        <li><b>Leakage is easy.</b> Conversation length predicts success mostly because good conversations last longer. It's excluded from the model.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How it's built</h3>
+      <ul class="clean small">
+        <li><b>Data model:</b> Python dataclasses with validation, stored in SQLite (sessions and conversations tables), JSON import/export, and an importer for the older browser version.</li>
+        <li><b>Analytics:</b> pandas, Wilson intervals, bootstrap intervals, rolling trends, Brier scores.</li>
+        <li><b>Models:</b> scikit-learn logistic regression with cross-validated AUC, TF-IDF + NMF topic model.</li>
+        <li><b>App:</b> Streamlit dashboard and a CLI. 38 pytest tests, CI on Python 3.11 to 3.13.</li>
+        <li><b>This page:</b> plain HTML and SVG. The numbers are exported by <code>scripts/export_web_demo.py</code> from the same code the app uses.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Field Reports · synthetic demo data · MIT licensed</span>
+  <a href="../../">← All projects</a>
+</div></footer>
+
+<script src="demo.js"></script>
+<script src="../../assets/charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
